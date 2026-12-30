@@ -71,6 +71,6 @@ dist
 plugin.exe
 .npminstall
 *.tar.gz
-server/vendor/
+server/dist/
 .history/
 coverage.txt

@@ -1,36 +1,28 @@
 {
-  "id": "disable-dm",
-  "version": "1.0.0",
-  "name": "Disable DM",
-  "description": "A Mattermost plugin to disable direct messages and group chats.",
-  "server": {
-    "executable": "server/plugin.exe"
-  },
+    "id": "com.bitit.member-permissions",
+    "name": "BITIT Member Permissions",
+    "description": "Controls who can send direct messages and who can post in each channel.",
+    "version": "1.0.0",
+    "min_server_version": "11.7.0",
+    "icon_path": "assets/icon.svg",
+    "server": {
+        "executables": {
+            "linux-amd64": "server/dist/plugin-linux-amd64"
+        }
+    },
+    "webapp": {
+        "bundle_path": "webapp/dist/main.js"
+    },
     "settings_schema": {
+        "header": "",
+        "footer": "",
         "settings": [
             {
-                "key": "RejectDMs",
-                "display_name": "Reject DMs:",
-                "type": "bool",
-                "default": true,
-                "help_text": "If set the plugin will reject direct messages."
-            },
-            {
-                "key": "RejectGroupChats",
-                "display_name": "Reject Group Chats:",
-                "type": "bool",
-                "default": true,
-                "help_text": "If set the plugin will reject messages sent to group chats."
-            },
-            {
-                "key": "RejectionMessage",
-                "display_name": "Rejection Message:",
-                "type": "text",
-                "help_text": "Enter the message to display to users who try to send a direct message.",
-                "default": "Direct messages have been disabled by an administrator."
+                "key": "AdminPanel",
+                "display_name": "Member permissions",
+                "type": "custom",
+                "help_text": ""
             }
-        ],
-        "header": "",
-        "footer": ""
+        ]
     }
 }
