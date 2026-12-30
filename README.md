@@ -1,47 +1,45 @@
-# mattermost-plugin-disable-dm
-A mattermost plugin to disable direct messages and group chats.
+# BITIT Member Permissions
 
-## Installation and setup
-#### Platform & tools
-- Make sure you have following components installed:
+A Mattermost plugin that controls who can send direct messages and who can post in each channel.
+It works on Mattermost Team Edition 11.7.0 without a paid license.
 
-  * Go - v1.12 - https://golang.org/doc/install
-    > **Note:** If you have installed Go to a custom location, make sure the $GOROOT variable is set properly. Refer [Installing to a custom location](https://golang.org/doc/install#install).
+- **Direct messages:** members can only message System Admins and members you have authorized.
+- **Group messages:** blocked when they would let two restricted members talk privately.
+- **Channels:** stop individual members from posting, or make a channel read-only.
+- **Administration:** a page in the System Console, with bulk changes, an audit log and backups.
 
-  * NodeJS - v10.11 and NPM - v6.4.1 - https://docs.npmjs.com/getting-started/installing-node
+Rules are enforced on the server, so they apply to the web, desktop and mobile apps, the REST API,
+bots and webhooks. Read the [known gaps](docs/SECURITY_REPORT.md#known-gaps) before relying on them.
 
-  * Make
+## Documentation
 
+- [Installation, upgrade, backup and rollback](docs/INSTALL.md)
+- [Administrator guide](docs/ADMIN_GUIDE.md)
+- [Security report](docs/SECURITY_REPORT.md)
+- [Compatibility report](docs/COMPATIBILITY.md)
+- [Requirements matrix](REQUIREMENTS_MATRIX.md) and [implementation plan](IMPLEMENTATION_PLAN.md)
 
-## Building the plugins
-- Run the following commands to prepare a compiled, distributable plugin zip:
+## Development
+
+You need Go 1.26.12 or later, Node.js 24 and Make.
 
 ```
-$ mkdir -p ${GOPATH}/src/github.com/Brightscout
-$ cd ${GOPATH}/src/github.com/Brightscout
-$ git clone git@github.com:Brightscout/mattermost-plugin-disable-dm.git
-$ cd mattermost-plugin-disable-dm
-$ make dist
+make dist    # Build dist/com.bitit.member-permissions-1.0.0.tar.gz
+make test    # Unit tests
+make check   # Formatting, go vet and type checks
 ```
 
+[test/README.md](test/README.md) explains how to run the integration tests.
 
-- This will produce three tar.gz files in `/dist ` directory corresponding to various platforms:
+| Path | Contents |
+|---|---|
+| `server/plugin.go`, `server/api.go` | Mattermost hooks and the REST API |
+| `server/permissions` | Permission decisions |
+| `server/policy` | The stored policy and how it may change |
+| `server/store` | Storage, caching and the audit log |
+| `webapp/src` | Member interface; `webapp/src/admin` is the System Console page |
 
-| Flavor  | Distribution |
-|-------- | ------------ |
-| Linux   | `mattermost-plugin-disable-dm-v<X.Y.Z>-linux-amd64.tar.gz`   |
-| MacOS   | `mattermost-plugin-disable-dm-v<X.Y.Z>-darwin-amd64.tar.gz`  |
-| Windows | `mattermost-plugin-disable-dm-v<X.Y.Z>-windows-amd64.tar.gz` |
+## License
 
-This will also install, **Glide** - the Go package manager.
-
-## Install the plugin to Mattermost
-- Make sure that the plugin uploads are enabled in `PluginSettings.EnableUploads` in your `config.json` file.
-- Go to **System Console > Plugins (Beta) > Management** and set `Enable Plugins` to `true`.
-- From **System Console > Plugins (Beta) > Management**, upload the plugin generated above based on the OS of your Mattermost server.
-- Once installed, open **System Console > Plugins (Beta) > Team Membership** in left-hand sidebar and configure the plugin settings.
-- Enable the plugin from **System Console > Plugins (Beta) > Management**.
-
----
-
-Made with &#9829; by [Brightscout](http://www.brightscout.com)
+MIT. Based on [mattermost-plugin-disable-dm](https://github.com/Brightscout/mattermost-plugin-disable-dm)
+by [Brightscout](https://www.brightscout.com). See [LICENSE](LICENSE).

@@ -1,0 +1,36 @@
+[data-mp-locked] > :not(.mp-notice) { display: none !important; }
+.mp-notice {
+    margin: 0 24px 24px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    background: rgba(var(--center-channel-color-rgb), 0.08);
+    color: var(--center-channel-color);
+    text-align: center;
+}
+[data-mp-no-dm] .user-popover__bottom-row-container > .btn-primary { display: none; }
+.mp-popover-note { margin: 0; padding: 8px 20px 12px; color: rgba(var(--center-channel-color-rgb), 0.75); font-size: 12px; }
+
+.mp-admin { color: #3f4350; font-size: 14px; }
+.mp-admin h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+.mp-tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid #dcdee2; }
+.mp-tabs button { padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; background: none; font-weight: 600; }
+.mp-tabs button[aria-selected='true'] { border-bottom-color: #1c58d9; color: #1c58d9; }
+.mp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.mp-bar input[type='search'] { width: 260px; }
+.mp-grow { flex: 1; }
+.mp-muted { color: #6b6f7a; }
+.mp-scroll { overflow-x: auto; }
+.mp-table { width: 100%; background: #fff; border: 1px solid #dcdee2; border-collapse: collapse; }
+.mp-table th, .mp-table td { padding: 8px 10px; border-bottom: 1px solid #ebecef; text-align: left; vertical-align: top; }
+.mp-table th { background: #f7f8fa; font-size: 12px; white-space: nowrap; }
+.mp-table input[type='checkbox'] { margin: 2px 0 0; }
+.mp-setting { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid #ebecef; font-weight: 400; cursor: pointer; }
+.mp-setting strong { display: block; }
+.mp-error, .mp-ok { margin: 0 0 12px; padding: 10px 12px; border-radius: 4px; }
+.mp-error { background: #fbe9ea; color: #a5282d; }
+.mp-ok { background: #e6f4ee; color: #1e6b4b; }
+.mp-panel { margin-top: 16px; padding: 16px; border: 1px solid #dcdee2; border-radius: 4px; background: #fff; }
+.mp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; padding: 0; list-style: none; }
+.mp-chips li { padding: 2px 4px 2px 10px; border-radius: 12px; background: #ebecef; }
+.mp-chips button { border: 0; background: none; }
+.mp-break { word-break: break-word; }
